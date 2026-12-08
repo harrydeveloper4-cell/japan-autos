@@ -83,7 +83,7 @@
                                        class="site-search !pl-12">
                                 <button type="submit" aria-label="Search"
                                         class="absolute right-1.5 top-1.5 bottom-1.5 px-5 bg-accent-900 hover:bg-accent-800 text-white rounded-full font-bold text-sm transition-colors">
-                                    Search
+                                    SearchGG
                                 </button>
                             </form>
                         </div>
