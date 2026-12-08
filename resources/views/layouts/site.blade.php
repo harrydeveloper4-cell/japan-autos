@@ -83,7 +83,7 @@
                                        class="site-search !pl-12">
                                 <button type="submit" aria-label="Search"
                                         class="absolute right-1.5 top-1.5 bottom-1.5 px-5 bg-accent-900 hover:bg-accent-800 text-white rounded-full font-bold text-sm transition-colors">
-                                    SearchGG
+                                    Search
                                 </button>
                             </form>
                         </div>
@@ -91,7 +91,7 @@
                         <!-- Contact / account -->
                         <div class="ml-auto flex items-center gap-3">
                             <div class="hidden lg:flex flex-col items-end leading-none pr-3 border-r border-ink-200">
-                                <span class="text-[10px] font-bold uppercase tracking-wider text-ink-400 mb-1">Call us now</span>
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-ink-400 mb-1">Call us now on</span>
                                 <a href="tel:{{ $config['number'] ?? '' }}" class="text-lg font-black text-brand-950 hover:text-accent-900 transition">
                                     {{ $config['number'] ?? '' }}
                                 </a>
