@@ -149,6 +149,12 @@ class CarController extends Controller
         return view('cars.show', compact('car', 'relatedCars'));
     }
 
+    public function getCars()
+    {
+        $car = Car::with(['primaryImage', 'seller'])->latest()->get();
+        return view('admin.cars.index', compact('car'));
+    }
+
     public function create(): View
     {
         if (!Auth::check() || !Auth::user()->isSeller() && !Auth::user()->isAdmin()) {
@@ -159,7 +165,7 @@ class CarController extends Controller
         $transmissions = ['Automatic', 'Manual', 'CVT', 'Semi-Automatic'];
         $colors = ['White', 'Black', 'Silver', 'Grey', 'Blue', 'Red', 'Green', 'Gold', 'Brown', 'Other'];
 
-        return view('cars.create', compact('fuelTypes', 'transmissions', 'colors'));
+        return view('admin.cars.create', compact('fuelTypes', 'transmissions', 'colors'));
     }
 
     public function store(Request $request): RedirectResponse
@@ -185,9 +191,9 @@ class CarController extends Controller
 
         $validated['user_id'] = Auth::id();
         $validated['featured'] = $request->has('featured') ? true : false;
-
+        
         $car = Car::create($validated);
-
+        
         if ($request->hasFile('images')) {
             foreach ($request->file('images') as $i => $image) {
                 $path = $image->store('cars', 'public');
@@ -203,13 +209,105 @@ class CarController extends Controller
         if (!$car->images()->exists()) {
             CarImage::create([
                 'car_id' => $car->id,
-                'image_path' => 'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800&q=80',
+                'image_path' => '',
                 'is_primary' => true,
                 'sort_order' => 0,
             ]);
         }
 
-        return redirect()->route('cars.show', $car)->with('success', 'Car listed successfully!');
+        return redirect()->route('admin.cars.index', $car)->with('success', 'Car listed successfully!');
+    }
+
+    public function edit(Car $car): View
+    {
+        if (!Auth::check() || (!Auth::user()->isSeller() && !Auth::user()->isAdmin())) {
+            abort(403);
+        }
+
+        $fuelTypes = ['Petrol', 'Diesel', 'Hybrid', 'Electric', 'CNG', 'LPG'];
+        $transmissions = ['Automatic', 'Manual', 'CVT', 'Semi-Automatic'];
+        $colors = ['White', 'Black', 'Silver', 'Grey', 'Blue', 'Red', 'Green', 'Gold', 'Brown', 'Other'];
+
+        return view('admin.cars.edit', compact('car', 'fuelTypes', 'transmissions', 'colors'));
+    }
+
+    public function update(Request $request, Car $car): RedirectResponse
+    {
+        if (!Auth::check() || (Auth::id() !== $car->user_id && !Auth::user()->isAdmin())) {
+            abort(403);
+        }
+
+        $validated = $request->validate([
+            'make' => ['required', 'string', 'max:50'],
+            'model' => ['required', 'string', 'max:50'],
+            'year' => ['required', 'integer', 'min:1990', 'max:' . (date('Y') + 1)],
+            'price' => ['required', 'numeric', 'min:0'],
+            'mileage' => ['required', 'integer', 'min:0'],
+            'fuel_type' => ['required', 'in:Petrol,Diesel,Hybrid,Electric,CNG,LPG'],
+            'transmission' => ['required', 'in:Automatic,Manual,CVT,Semi-Automatic'],
+            'color' => ['nullable', 'string', 'max:30'],
+            'description' => ['nullable', 'string', 'max:5000'],
+            'status' => ['required', 'in:available,pending,sold'],
+            'featured' => ['nullable', 'boolean'],
+            'images.*' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+            'delete_images' => ['nullable', 'array'],
+            'delete_images.*' => ['exists:car_images,id'],
+            'primary_image_id' => ['nullable', 'exists:car_images,id'],
+        ]);
+
+        $validated['featured'] = $request->has('featured') ? true : false;
+        $car->update($validated);
+
+        // 1. Handle deletion of checked existing images
+        if ($request->has('delete_images')) {
+            $imagesToDelete = CarImage::whereIn('id', $request->delete_images)
+                ->where('car_id', $car->id)
+                ->get();
+
+            foreach ($imagesToDelete as $img) {
+                if ($img->image_path && Storage::disk('public')->exists($img->image_path)) {
+                    Storage::disk('public')->delete($img->image_path);
+                }
+                $img->delete();
+            }
+        }
+
+        // 2. Handle new image uploads
+        if ($request->hasFile('images')) {
+            // Agar pehle se koi khali placeholder image thi toh use hata sakte hain ya rehne dein
+            $existingCount = $car->images()->where('image_path', '!=', '')->count();
+            
+            foreach ($request->file('images') as $i => $image) {
+                $path = $image->store('cars', 'public');
+                CarImage::create([
+                    'car_id' => $car->id,
+                    'image_path' => $path,
+                    // Agar pehle se koi image nahi thi to pehli wali ko primary bana do
+                    'is_primary' => ($existingCount === 0 && $i === 0),
+                    'sort_order' => $existingCount + $i,
+                ]);
+            }
+        }
+
+        // 3. Handle primary image change selection
+        if ($request->filled('primary_image_id')) {
+            // Sabhi ko false karo
+            $car->images()->update(['is_primary' => false]);
+            // Selected wali ko true karo
+            $car->images()->where('id', $request->primary_image_id)->update(['is_primary' => true]);
+        }
+
+        // Safety check: Agar saari images delete ho gayi hain aur ek bhi nahi bachi, to default empty record maintain karein
+        if ($car->images()->count() === 0) {
+            CarImage::create([
+                'car_id' => $car->id,
+                'image_path' => '',
+                'is_primary' => true,
+                'sort_order' => 0,
+            ]);
+        }
+
+        return redirect()->route('admin.cars.index')->with('success', 'Car listing updated successfully!');
     }
 
     public function destroy(Car $car): RedirectResponse
@@ -220,6 +318,7 @@ class CarController extends Controller
 
         $car->delete();
 
-        return redirect()->route('dashboard')->with('success', 'Car listing removed.');
+        // Admin ke liye admin.cars.index par redirect karein
+        return redirect()->route('admin.cars.index')->with('success', 'Car listing removed.');
     }
 }

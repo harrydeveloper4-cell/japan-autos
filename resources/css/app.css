@@ -131,6 +131,74 @@
     .chip-active {
         @apply border-brand-300 bg-brand-50 text-brand-700;
     }
+
+    /* ---------- Public site (SBT-inspired) components ---------- */
+    .site-wrap {
+        @apply max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8;
+    }
+
+    .site-topbar-link {
+        @apply inline-flex items-center gap-1.5 text-white/80 hover:text-white transition-colors;
+    }
+
+    .site-nav-link {
+        @apply relative inline-flex items-center gap-2 px-4 xl:px-5 h-12 text-[13px] font-extrabold uppercase tracking-wide text-ink-700 hover:text-accent-900 transition-colors whitespace-nowrap;
+    }
+    .site-nav-link.is-active {
+        @apply text-accent-900;
+    }
+    .site-nav-link.is-active::after {
+        content: "";
+        @apply absolute left-3 right-3 bottom-0 h-[3px] rounded-t bg-accent-900;
+    }
+
+    .site-mobile-link {
+        @apply flex items-center gap-3 px-4 py-3 text-sm font-bold text-ink-700 border-b border-ink-100 hover:bg-ink-50 hover:text-accent-900 transition;
+    }
+
+    .site-search {
+        @apply w-full h-12 pl-5 pr-14 rounded-full border-2 border-ink-200 bg-ink-50/60 text-sm font-medium text-ink-800 placeholder:text-ink-400 focus:bg-white focus:border-accent-500 focus:ring-0 transition;
+    }
+
+    .sbt-card {
+        @apply bg-white border border-ink-200/70 rounded-2xl shadow-card;
+    }
+
+    .price-tag {
+        @apply text-accent-900 font-black tracking-tight;
+    }
+
+    .spec-item {
+        @apply inline-flex items-center gap-1.5 text-xs font-medium text-ink-600 min-w-0;
+    }
+
+    .icon-tile {
+        @apply flex items-center justify-center rounded-xl shrink-0;
+    }
+
+    .hero-overlay {
+        @apply absolute inset-0;
+        background-image: linear-gradient(100deg, rgba(2,20,45,0.94) 0%, rgba(3,32,68,0.86) 45%, rgba(4,40,84,0.55) 100%);
+    }
+
+    .section-head {
+        @apply text-3xl sm:text-4xl font-black text-ink-900 tracking-tight;
+    }
+    .section-kicker {
+        @apply inline-flex items-center gap-2 text-xs font-black uppercase tracking-[0.16em] text-accent-900 mb-3;
+    }
+    .section-kicker::before {
+        content: "";
+        @apply inline-block w-7 h-[3px] rounded-full bg-accent-900;
+    }
+
+    .step-badge {
+        @apply absolute -top-3 -left-3 w-9 h-9 rounded-full bg-accent-900 text-white text-sm font-black flex items-center justify-center shadow-lg shadow-accent-900/30 ring-4 ring-white;
+    }
+
+    .cta-band {
+        @apply relative overflow-hidden rounded-3xl bg-gradient-to-r from-brand-950 via-brand-900 to-accent-900;
+    }
 }
 
 @layer utilities {

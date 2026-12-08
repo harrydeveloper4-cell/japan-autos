@@ -24,12 +24,7 @@ $specs = [
     <a href="{{ url('/cars/' . ($car->id)) }}" class="block focus:outline-none">
         <div class="relative aspect-[16/10] bg-gradient-to-br from-ink-100 to-ink-200 overflow-hidden">
             @if($primaryImageUrl)
-                <img
-                    src="{{ $primaryImageUrl }}"
-                    alt="{{ e(($car->make ?? '') . ' ' . ($car->model ?? '')) }}"
-                    loading="lazy"
-                    class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-110"
-                >
+                <img src="{{ $primaryImageUrl }}" alt="{{ e(($car->make ?? '') . ' ' . ($car->model ?? '')) }}" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-110">
             @else
                 <div class="w-full h-full flex items-center justify-center">
                     <svg class="w-20 h-20 text-ink-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1"></path></svg>

@@ -17,6 +17,8 @@ class Order extends Model
         'price_at_purchase',
         'message',
         'status',
+        'type',
+        'offer',
     ];
 
     protected function casts(): array

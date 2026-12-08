@@ -16,6 +16,7 @@ return new class extends Migration
             $table->decimal('price_at_purchase', 12, 2);
             $table->text('message')->nullable();
             $table->enum('status', ['pending', 'approved', 'rejected', 'completed'])->default('pending');
+            $table->enum('type', ['order', 'inquiry'])->default('order');
             $table->timestamps();
 
             $table->index(['buyer_id', 'status']);

@@ -19,7 +19,7 @@ class DashboardController extends Controller
         $activeOrders = $orders->whereIn('status', ['pending', 'approved'])->count();
         $completedOrders = $orders->where('status', 'completed')->count();
         $totalSpent = $orders->where('status', 'completed')->sum('price_at_purchase');
-
+        // dd($orders);
         return view('dashboard.buyer', compact('orders', 'ordersCount', 'activeOrders', 'completedOrders', 'totalSpent'));
     }
 
@@ -52,5 +52,15 @@ class DashboardController extends Controller
             'newInquiries',
             'sellerReviews'
         ));
+    }
+
+    public function admin(): View
+    {
+        if (!Auth::check() || !Auth::user()->isAdmin()) {
+            abort(403);
+        }
+
+        // For now, just return a simple view. We can add data later.
+        return view('dashboard.admin');
     }
 }

@@ -14,7 +14,7 @@ class HomepageController extends Controller
             ->featured()
             ->available()
             ->limit(6)
-            ->get();
+            ->latest()->get();
 
         $makes = Car::available()->distinct()->pluck('make')->sort()->values();
 

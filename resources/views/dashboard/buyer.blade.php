@@ -47,7 +47,7 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            <div class="lg:col-span-2 space-y-8">
+            <div class="lg:col-span-4 space-y-8">
                 <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 lg:p-8">
                     <div class="flex items-center justify-between mb-6">
                         <h2 class="text-xl lg:text-2xl font-bold text-gray-900 flex items-center gap-3">
@@ -76,11 +76,15 @@
                                 @php
                                 $orderCar = $order->car ?? null;
                                 $orderSeller = $order->seller ?? new class { public $name = 'Auto Seller'; public $email = 'seller@example.com'; };
+                               
                                 @endphp
                                 <div class="flex flex-col sm:flex-row gap-4 p-4 lg:p-5 rounded-2xl border border-gray-100 hover:border-gray-200 hover:shadow-md transition-all duration-300 bg-gray-50/50">
                                     <div class="w-full sm:w-40 h-32 rounded-xl overflow-hidden shrink-0 bg-gradient-to-br from-gray-100 to-gray-200">
                                         @if($orderCar && $orderCar->primaryImage)
-                                            <img src="{{ asset('storage/' . $orderCar->primaryImage->image_path) }}" alt="" class="w-full h-full object-cover">
+                                            @php
+                                                $imgUrl = str_starts_with($orderCar->primaryImage->image_path, 'http') ? $orderCar->primaryImage->image_path : asset('storage/' . $orderCar->primaryImage->image_path);
+                                            @endphp
+                                            <img src="{{ $imgUrl }}" alt="" class="w-full h-full object-cover">
                                         @else
                                             <div class="w-full h-full flex items-center justify-center">
                                                 <svg class="w-12 h-12 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -119,6 +123,10 @@
                                                 <p class="font-bold text-gray-900 text-lg">${{ number_format($order->price_at_purchase ?? 25000, 2) }}</p>
                                             </div>
                                             <div>
+                                                <p class="text-xs text-gray-500 font-medium uppercase tracking-wide">Offer Price</p>
+                                                <p class="font-bold text-gray-900 text-lg">${{ number_format($order->offer ?? 25000, 2) }}</p>
+                                            </div>
+                                            <div>
                                                 <p class="text-xs text-gray-500 font-medium uppercase tracking-wide">Order ID</p>
                                                 <p class="font-semibold text-gray-700">#ORD-{{ str_pad($order->id ?? 1, 6, '0', STR_PAD_LEFT) }}</p>
                                             </div>
@@ -135,6 +143,7 @@
                                     </div>
                                 </div>
                             @endforeach
+                        {{--
                         @else
                             @for($i = 1; $i <= 3; $i++)
                                 @php
@@ -193,12 +202,13 @@
                                     </div>
                                 </div>
                             @endfor
+                        --}}
                         @endif
                     </div>
                 </div>
             </div>
 
-            <div class="space-y-8">
+            <!-- <div class="space-y-8">
                 <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 lg:p-7">
                     <h3 class="text-lg font-bold text-gray-900 mb-5 flex items-center gap-2">
                         <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -259,7 +269,7 @@
                         <span>{{ \Illuminate\Support\Carbon::parse(Auth::user()->created_at ?? now())->format('M Y') }}</span>
                     </div>
                 </div>
-            </div>
+            </div> -->
         </div>
     </div>
 </div>
