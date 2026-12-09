@@ -41,10 +41,7 @@
                         @else
                             <span class="text-accent-300">Welcome, {{ Auth::user()->name }}</span>
                         @endguest
-                        <div class="flex items-center gap-3 ml-4 border-l border-white/20 pl-4">
-                            <span class="hover:text-accent-300 transition cursor-pointer">English</span>
-                            <span class="hover:text-accent-300 transition cursor-pointer">USD ($)</span>
-                        </div>
+                       
                     </div>
                 </div>
             </div>
