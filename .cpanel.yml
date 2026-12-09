@@ -1,0 +1,5 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/demoinmr/japanautotrading.com/
+    - /bin/rsync -av --delete --exclude='.git' --exclude='.env' --exclude='storage/' --exclude='vendor/' ./ $DEPLOYPATH
