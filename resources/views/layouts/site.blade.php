@@ -48,11 +48,11 @@
                     <div class="flex items-center gap-5">
                         <span class="site-topbar-link"><i class="fa-solid fa-earth-americas text-accent-400"></i> Worldwide Export</span>
                         <span class="site-topbar-link"><i class="fa-solid fa-shield-halved text-accent-400"></i> Safe &amp; Secure Trade</span>
-                        <span class="hidden lg:flex items-center gap-2 pl-5 border-l border-white/15">
+                        <!-- <span class="hidden lg:flex items-center gap-2 pl-5 border-l border-white/15">
                             <i class="fa-solid fa-globe text-accent-400"></i> English
                             <span class="text-white/30">/</span>
                             USD ($)
-                        </span>
+                        </span> -->
                     </div>
                 </div>
             </div>
@@ -91,7 +91,7 @@
                         <!-- Contact / account -->
                         <div class="ml-auto flex items-center gap-3">
                             <div class="hidden lg:flex flex-col items-end leading-none pr-3 border-r border-ink-200">
-                                <span class="text-[10px] font-bold uppercase tracking-wider text-ink-400 mb-1">Call us now on</span>
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-ink-400 mb-1">Call us now</span>
                                 <a href="tel:{{ $config['number'] ?? '' }}" class="text-lg font-black text-brand-950 hover:text-accent-900 transition">
                                     {{ $config['number'] ?? '' }}
                                 </a>
