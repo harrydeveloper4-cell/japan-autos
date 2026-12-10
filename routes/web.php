@@ -144,6 +144,18 @@ Route::get('/how-to-buy', function () {
 Route::get('/contact', function () {
     return view('pages.contact');
 })->name('contact');
+
+Route::get('/faq', function () {
+    return view('pages.faq');
+})->name('faq');
+
+Route::get('/shipping', function () {
+    return view('pages.shipping');
+})->name('shipping');
+
+Route::get('/import-guides', function () {
+    return view('pages.import-guides');
+})->name('import-guides');
 Route::post('/submit-newsletter', [SiteManagement::class, 'storeNewsletter'])->name('submit-newsletter');
 Route::post('/contact', [HomeController::class, 'submitInquiry'])->name('contact.submit');
 

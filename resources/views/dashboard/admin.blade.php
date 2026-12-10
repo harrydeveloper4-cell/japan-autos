@@ -10,7 +10,7 @@
     <!-- Welcome Banner Card -->
     <div class="bg-white shadow-sm border border-slate-200 rounded-xl p-6">
         <h2 class="text-xl font-semibold text-slate-800 mb-2">Welcome, Admin!</h2>
-        <p class="text-slate-600 text-sm">This is your central hub for managing the Marina Trader platform. Here you can oversee users, cars, orders, and other system settings securely.</p>
+        <p class="text-slate-600 text-sm">This is your central hub for managing the Japan Auto Trading platform. Here you can oversee users, cars, orders, and other system settings securely.</p>
     </div>
 
     <!-- Stats / Management Grid Cards -->

@@ -32,7 +32,7 @@
                 <!-- Logo Area -->
                 <div class="h-16 flex items-center px-6 bg-black border-b border-zinc-800">
                     <a href="{{ route('admin.dashboard') }}" class="flex items-center space-x-3">
-                        <img src="{{ asset($config['logo']) }}" alt="Marina Trader Logo" class="h-8 w-auto">
+                        <img src="{{ asset($config['logo']) }}" alt="Japan Auto Trading Logo" class="h-8 w-auto">
                     </a>
                 </div>
 

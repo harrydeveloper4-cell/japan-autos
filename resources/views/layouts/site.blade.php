@@ -5,9 +5,9 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <meta name="description" content="@yield('meta_description', ($config['site_name'] ?? 'Marina Trader') . ' — Buy and sell quality used cars with confidence. Verified sellers, transparent pricing, and worldwide export support.')">
+        <meta name="description" content="@yield('meta_description', ($config['site_name'] ?? 'Japan Auto Trading') . ' — Buy inspected used cars, trucks, SUVs, vans and buses direct from Japan at FOB prices with full export and shipping support.')">
 
-        <title>@yield('title', 'Home') | {{ $config['site_name'] ?? 'Marina Trader' }}</title>
+        <title>@yield('title', 'Home') | {{ $config['site_name'] ?? 'Japan Auto Trading' }}</title>
 
         <link rel="icon" href="{{ asset($config['logo'] ?? 'favicon.ico') }}" type="image/png">
 
@@ -23,6 +23,11 @@
                 ['url' => url('/'), 'match' => '/', 'label' => 'Home'],
                 ['url' => url('/cars'), 'match' => 'cars*', 'label' => 'Inventory'],
                 ['url' => url('/how-to-buy'), 'match' => 'how-to-buy*', 'label' => 'How to Buy'],
+                ['label' => 'Resources', 'match' => 'shipping*|import-guides*|faq*', 'children' => [
+                    ['url' => url('/shipping'), 'match' => 'shipping*', 'label' => 'Shipping & Logistics', 'icon' => 'fa-ship'],
+                    ['url' => url('/import-guides'), 'match' => 'import-guides*', 'label' => 'Country Import Guides', 'icon' => 'fa-earth-americas'],
+                    ['url' => url('/faq'), 'match' => 'faq*', 'label' => 'FAQ', 'icon' => 'fa-circle-question'],
+                ]],
                 ['url' => url('/about'), 'match' => 'about*', 'label' => 'Our Company'],
                 ['url' => url('/contact'), 'match' => 'contact*', 'label' => 'Contact Us'],
             ];
@@ -48,11 +53,7 @@
                     <div class="flex items-center gap-5">
                         <span class="site-topbar-link"><i class="fa-solid fa-earth-americas text-accent-400"></i> Worldwide Export</span>
                         <span class="site-topbar-link"><i class="fa-solid fa-shield-halved text-accent-400"></i> Safe &amp; Secure Trade</span>
-                        <!-- <span class="hidden lg:flex items-center gap-2 pl-5 border-l border-white/15">
-                            <i class="fa-solid fa-globe text-accent-400"></i> English
-                            <span class="text-white/30">/</span>
-                            USD ($)
-                        </span> -->
+
                     </div>
                 </div>
             </div>
@@ -69,7 +70,7 @@
                                     <i class="fa-solid fa-car-side text-xl"></i>
                                 </span>
                                 <span class="text-xl lg:text-2xl font-black text-brand-950 tracking-tighter uppercase">
-                                    {{ $config['site_name'] ?? 'Marina' }}
+                                    {{ $config['site_name'] ?? 'Japan Auto Trading' }}
                                 </span>
                             @endif
                         </a>
@@ -157,9 +158,26 @@
                         <div class="flex items-center justify-between">
                             <div class="flex items-center -ml-4 xl:-ml-5">
                                 @foreach($navItems as $item)
-                                    <a href="{{ $item['url'] }}" class="site-nav-link {{ request()->is($item['match']) ? 'is-active' : '' }}">
-                                        {{ $item['label'] }}
-                                    </a>
+                                    @if(!empty($item['children']))
+                                        <div x-data="{ open: false }" class="relative" @mouseenter="open = true" @mouseleave="open = false">
+                                            <button type="button" class="site-nav-link {{ request()->is($item['match']) ? 'is-active' : '' }}">
+                                                {{ $item['label'] }}
+                                                <i class="fa-solid fa-chevron-down text-[10px] transition-transform" :class="open ? 'rotate-180' : ''"></i>
+                                            </button>
+                                            <div x-show="open" x-cloak x-transition.origin.top.left
+                                                 class="absolute left-0 top-full min-w-[250px] bg-white rounded-2xl shadow-2xl border border-ink-100 py-2 z-[60]">
+                                                @foreach($item['children'] as $child)
+                                                    <a href="{{ $child['url'] }}" class="flex items-center gap-3 px-4 py-2.5 text-sm font-bold text-ink-700 hover:bg-brand-50 hover:text-accent-900 transition">
+                                                        <i class="fa-solid {{ $child['icon'] }} w-4 text-ink-400"></i> {{ $child['label'] }}
+                                                    </a>
+                                                @endforeach
+                                            </div>
+                                        </div>
+                                    @else
+                                        <a href="{{ $item['url'] }}" class="site-nav-link {{ request()->is($item['match']) ? 'is-active' : '' }}">
+                                            {{ $item['label'] }}
+                                        </a>
+                                    @endif
                                 @endforeach
                             </div>
                             <a href="{{ url('/contact') }}" class="inline-flex items-center gap-2 h-12 px-5 mr-2 bg-accent-900 hover:bg-accent-800 text-white font-extrabold uppercase text-[13px] tracking-wide transition-colors">
@@ -180,7 +198,7 @@
                         @if(!empty($config['logo']))
                             <img src="{{ asset($config['logo']) }}" alt="Logo" class="h-9 w-auto">
                         @else
-                            <span class="text-lg font-black uppercase text-brand-950">{{ $config['site_name'] ?? 'Marina' }}</span>
+                            <span class="text-lg font-black uppercase text-brand-950">{{ $config['site_name'] ?? 'Japan Auto Trading' }}</span>
                         @endif
                         <button @click="mobileOpen = false" class="w-9 h-9 rounded-lg hover:bg-ink-100 text-ink-500"><i class="fa-solid fa-xmark"></i></button>
                     </div>
@@ -192,9 +210,17 @@
                     </form>
                     <nav class="overflow-y-auto">
                         @foreach($navItems as $item)
-                            <a href="{{ $item['url'] }}" class="site-mobile-link {{ request()->is($item['match']) ? 'text-accent-900' : '' }}">
-                                {{ $item['label'] }}
-                            </a>
+                            @if(!empty($item['children']))
+                                @foreach($item['children'] as $child)
+                                    <a href="{{ $child['url'] }}" class="site-mobile-link {{ request()->is($child['match']) ? 'text-accent-900' : '' }}">
+                                        <i class="fa-solid {{ $child['icon'] }}"></i> {{ $child['label'] }}
+                                    </a>
+                                @endforeach
+                            @else
+                                <a href="{{ $item['url'] }}" class="site-mobile-link {{ request()->is($item['match']) ? 'text-accent-900' : '' }}">
+                                    {{ $item['label'] }}
+                                </a>
+                            @endif
                         @endforeach
                         <a href="{{ url('/contact') }}" class="site-mobile-link text-accent-900"><i class="fa-solid fa-comments"></i> Get a Quote</a>
                     </nav>
@@ -257,16 +283,16 @@
                 <div class="h-1 bg-gradient-to-r from-accent-900 via-accent-600 to-brand-600"></div>
                 <div class="site-wrap pt-14 pb-8">
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
-                        <div class="lg:col-span-4">
+                        <div class="lg:col-span-3">
                             <a href="{{ url('/') }}" class="inline-flex items-center gap-3 mb-5">
                                 @if(!empty($config['logo']))
                                     <img src="{{ asset($config['logo']) }}" alt="Logo" class="h-12 brightness-0 invert">
                                 @else
-                                    <span class="text-2xl font-black uppercase tracking-tighter">{{ $config['site_name'] ?? 'Marina' }}</span>
+                                    <span class="text-2xl font-black uppercase tracking-tighter">{{ $config['site_name'] ?? 'Japan Auto Trading' }}</span>
                                 @endif
                             </a>
                             <p class="text-sm text-ink-300 leading-relaxed mb-6 max-w-sm">
-                                {{ $config['site_name'] ?? 'Marina Trader' }} is a trusted global vehicle exporter, delivering inspected quality used cars with transparent pricing and reliable logistics support.
+                                {{ $config['site_name'] ?? 'Japan Auto Trading' }} is a Japanese used vehicle exporter based in Japan. We sell and ship inspected used cars, trucks, SUVs, vans, buses, and auto parts to buyers worldwide — sourced from Japanese auctions, inspected before listing, and exported with full documentation and shipping support.
                             </p>
                             <div class="flex items-center gap-3">
                                 @foreach(['facebook' => 'facebook-f', 'instagram' => 'instagram', 'youtube' => 'youtube', 'x' => 'x-twitter'] as $key => $icon)
@@ -283,7 +309,7 @@
                         <div class="lg:col-span-2">
                             <h4 class="text-sm font-black uppercase tracking-wider mb-5 text-white">Inventory</h4>
                             <ul class="space-y-3 text-sm text-ink-300">
-                                <li><a href="{{ url('/cars') }}" class="hover:text-white transition">All Used Cars</a></li>
+                                <li><a href="{{ url('/cars') }}" class="hover:text-white transition">All Vehicles</a></li>
                                 <li><a href="{{ url('/cars?sort=featured') }}" class="hover:text-white transition">Featured Stock</a></li>
                                 <li><a href="{{ url('/cars?makes%5B%5D=Toyota') }}" class="hover:text-white transition">Toyota Cars</a></li>
                                 <li><a href="{{ url('/cars?makes%5B%5D=Honda') }}" class="hover:text-white transition">Honda Cars</a></li>
@@ -292,23 +318,35 @@
                         </div>
 
                         <div class="lg:col-span-2">
-                            <h4 class="text-sm font-black uppercase tracking-wider mb-5 text-white">Support</h4>
+                            <h4 class="text-sm font-black uppercase tracking-wider mb-5 text-white">Buying Guide</h4>
                             <ul class="space-y-3 text-sm text-ink-300">
                                 <li><a href="{{ url('/how-to-buy') }}" class="hover:text-white transition">How to Buy</a></li>
-                                <li><a href="{{ url('/about') }}" class="hover:text-white transition">Why Choose Us</a></li>
-                                <li><a href="{{ url('/contact') }}" class="hover:text-white transition">Contact Support</a></li>
-                                <li><a href="{{ url('/contact') }}" class="hover:text-white transition">Shipping &amp; Logistics</a></li>
+                                <li><a href="{{ url('/shipping') }}" class="hover:text-white transition">Shipping &amp; Logistics</a></li>
+                                <li><a href="{{ url('/import-guides') }}" class="hover:text-white transition">Import Guides</a></li>
+                                <li><a href="{{ url('/faq') }}" class="hover:text-white transition">FAQ</a></li>
                                 <li><a href="{{ url('/contact') }}" class="hover:text-white transition">Request a Quote</a></li>
                             </ul>
                         </div>
 
-                        <div class="lg:col-span-4">
+                        <div class="lg:col-span-2">
+                            <h4 class="text-sm font-black uppercase tracking-wider mb-5 text-white">Company</h4>
+                            <ul class="space-y-3 text-sm text-ink-300">
+                                <li><a href="{{ url('/about') }}" class="hover:text-white transition">About Us</a></li>
+                                <li><a href="{{ url('/about') }}" class="hover:text-white transition">Why Choose Us</a></li>
+                                <li><a href="{{ url('/contact') }}" class="hover:text-white transition">Contact Us</a></li>
+                                <li><a href="{{ url('/cars') }}" class="hover:text-white transition">Browse Inventory</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="lg:col-span-3">
                             <h4 class="text-sm font-black uppercase tracking-wider mb-5 text-white">Get in Touch</h4>
                             <ul class="space-y-4 text-sm">
+                                {{--
                                 <li class="flex items-start gap-3">
                                     <span class="icon-tile w-10 h-10 bg-white/5 ring-1 ring-white/10 text-accent-400"><i class="fa-solid fa-location-dot"></i></span>
                                     <span class="text-ink-300 leading-snug">{{ $config['address'] ?? '' }}</span>
                                 </li>
+                                --}}
                                 <li class="flex items-start gap-3">
                                     <span class="icon-tile w-10 h-10 bg-white/5 ring-1 ring-white/10 text-accent-400"><i class="fa-solid fa-phone"></i></span>
                                     <span>
@@ -337,8 +375,8 @@
                     <div class="mt-14 rounded-2xl bg-white/5 ring-1 ring-white/10 p-6 lg:p-8">
                         <div class="flex flex-col lg:flex-row items-center justify-between gap-6">
                             <div class="max-w-lg text-center lg:text-left">
-                                <h3 class="text-xl font-black uppercase tracking-tight mb-1">Subscribe to our newsletter</h3>
-                                <p class="text-ink-400 text-sm">Get notified about new arrivals, stock updates and exclusive deals.</p>
+                                <h3 class="text-xl font-black uppercase tracking-tight mb-1">Get new arrivals &amp; price drops</h3>
+                                <p class="text-ink-400 text-sm">Join thousands of buyers who get first access to freshly listed vehicles, limited-time deals, and market updates from Japan.</p>
                             </div>
                             <form action="{{ route('submit-newsletter') }}" method="POST" class="w-full max-w-md">
                                 @csrf
@@ -354,7 +392,7 @@
                     </div>
 
                     <div class="mt-10 pt-6 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-ink-400">
-                        <p>&copy; {{ date('Y') }} {{ $config['site_name'] ?? 'Marina Trader' }}. All rights reserved.</p>
+                        <p>&copy; {{ date('Y') }} {{ $config['site_name'] ?? 'Japan Auto Trading' }}. All rights reserved.</p>
                         <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
                             <a href="#" class="hover:text-white transition">Privacy Policy</a>
                             <a href="#" class="hover:text-white transition">Terms &amp; Conditions</a>

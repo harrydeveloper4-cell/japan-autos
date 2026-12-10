@@ -5,7 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <meta name="description" content="@yield('meta_description', 'Marina Trader — Buy and sell quality used cars with confidence. Verified sellers, transparent pricing, and 24/7 support.')">
+        <meta name="description" content="@yield('meta_description', 'Japan Auto Trading — Buy and sell quality used cars with confidence. Verified sellers, transparent pricing, and 24/7 support.')">
 
         <title>@yield('title', 'Home') — {{ $config['site_name'] }}</title>
         
@@ -59,7 +59,7 @@
                                         <i class="fa-solid fa-car-side text-2xl"></i>
                                     </div>
                                     <span class="text-2xl font-black text-brand-950 tracking-tighter uppercase italic">
-                                        {{ $config['site_name'] ?? 'Marina' }} <span class="text-accent-900">Trader</span>
+                                        {{ $config['site_name'] ?? 'Japan Auto Trading' }}
                                     </span>
                                 </div>
                             @endif
@@ -224,12 +224,12 @@
                                     <img src="{{ asset($config['logo']) }}" alt="Logo" class="h-12 brightness-0 invert">
                                 @else
                                     <span class="text-2xl font-black italic tracking-tighter uppercase">
-                                        {{ $config['site_name'] ?? 'Marina' }} <span class="text-accent-900">Trader</span>
+                                        {{ $config['site_name'] ?? 'Japan Auto Trading' }}
                                     </span>
                                 @endif
                             </a>
                             <p class="text-gray-400 text-sm leading-relaxed">
-                                Marina Trader is a leading global vehicle exporter. We provide high-quality used cars with a seamless buying experience and trusted logistics support.
+                                Japan Auto Trading is a leading global vehicle exporter. We provide high-quality used cars with a seamless buying experience and trusted logistics support.
                             </p>
                             <div class="flex items-center gap-4">
                                 @php
@@ -423,7 +423,7 @@
                     </div>
 
                     <div class="border-t border-white/10 mt-14 pt-6 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-ink-500">
-                        <p>© {{ date('Y') }} Marina Trader. All rights reserved.</p>
+                        <p>© {{ date('Y') }} Japan Auto Trading. All rights reserved.</p>
                         <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
                             <a href="#" class="hover:text-white transition">Privacy Policy</a>
                             <a href="#" class="hover:text-white transition">Terms of Service</a>

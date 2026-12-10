@@ -5,7 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <title>{{ $config['site_name'] ?? 'Marina Trader' }} - Reset Password</title>
+        <title>{{ $config['site_name'] ?? 'Japan Auto Trading' }} - Reset Password</title>
 
         <link rel="icon" href="{{ asset($config['logo'] ?? '') }}" type="image/png">
         <!-- Fonts -->
@@ -29,7 +29,7 @@
                             @if(!empty($config['logo']))
                                 <img src="{{ asset($config['logo']) }}" alt="Logo" class="h-14 w-auto">
                             @else
-                                <span class="text-2xl font-black uppercase tracking-tighter text-brand-950">{{ $config['site_name'] ?? 'Marina Trader' }}</span>
+                                <span class="text-2xl font-black uppercase tracking-tighter text-brand-950">{{ $config['site_name'] ?? 'Japan Auto Trading' }}</span>
                             @endif
                         </div>
                         <p class="text-sm text-ink-500">Please enter your new password below.</p>
@@ -82,7 +82,7 @@
             </div>
 
             <div class="text-center mt-6 text-xs text-ink-400">
-                &copy; {{ date('Y') }} {{ $config['site_name'] ?? 'Marina Trader' }}. All rights reserved.
+                &copy; {{ date('Y') }} {{ $config['site_name'] ?? 'Japan Auto Trading' }}. All rights reserved.
             </div>
         </div>
 
