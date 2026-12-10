@@ -273,12 +273,7 @@
                         <div>
                             <h4 class="text-lg font-black mb-6 uppercase tracking-wider border-l-4 border-accent-900 pl-3">Get In Touch</h4>
                             <ul class="space-y-4 text-sm">
-                                <li class="flex items-start gap-4">
-                                    <div class="w-10 h-10 shrink-0 rounded bg-white/5 flex items-center justify-center text-accent-900">
-                                        <i class="fa-solid fa-location-dot"></i>
-                                    </div>
-                                    <span class="text-gray-400 font-bold leading-tight">{{ $config['address'] }}</span>
-                                </li>
+                               
                                 <li class="flex items-center gap-4">
                                     <div class="w-10 h-10 shrink-0 rounded bg-white/5 flex items-center justify-center text-accent-900">
                                         <i class="fa-solid fa-phone"></i>

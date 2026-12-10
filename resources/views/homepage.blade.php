@@ -7,7 +7,10 @@
 @php
     $heroImage = asset('images/default.jpeg');
     $defaultBrands = ['Toyota', 'Honda', 'Nissan', 'Mitsubishi', 'Mazda', 'Subaru', 'Suzuki', 'Isuzu', 'Daihatsu', 'Hino', 'Lexus', 'Mercedes Benz', 'BMW', 'Volkswagen', 'Land Rover', 'Audi'];
-    $makeList = (isset($makes) && count($makes) > 0) ? $makes : $defaultBrands;
+    $makeSource = (isset($makes) && count($makes) > 0) ? $makes : $defaultBrands;
+    $makeList = collect($makeSource)->map(function ($m) {
+        return is_object($m) ? ($m->name ?? $m->make ?? '') : $m;
+    })->filter()->values()->all();
     $totalCars = $stats['totalCars'] ?? 0;
     $totalSellers = $stats['totalSellers'] ?? 0;
     $companyName = $config['site_name'] ?? 'Japan Auto Trading';
@@ -81,7 +84,7 @@
         <!-- Quick links -->
         <div class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-ink-200">
             <span class="font-bold text-white">Popular:</span>
-            @foreach(array_slice((array) $makeList, 0, 5) as $mk)
+            @foreach(array_slice($makeList, 0, 5) as $mk)
                 <a href="{{ url('/cars?make=' . urlencode($mk)) }}" class="hover:text-accent-400 transition">{{ $mk }}</a>
             @endforeach
             <a href="{{ url('/cars') }}" class="text-accent-400 font-bold hover:text-white transition">View all →</a>
